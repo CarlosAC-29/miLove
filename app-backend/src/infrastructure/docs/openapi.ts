@@ -2,6 +2,7 @@ import { authPaths } from "./openapi/paths/auth.paths.js";
 import { couplesPaths } from "./openapi/paths/couples.paths.js";
 import { financePaths } from "./openapi/paths/finance.paths.js";
 import { healthPaths } from "./openapi/paths/health.paths.js";
+import { recapsPaths } from "./openapi/paths/recaps.paths.js";
 import { recommendationsPaths } from "./openapi/paths/recommendations.paths.js";
 import { usersPaths } from "./openapi/paths/users.paths.js";
 import { openApiSchemas } from "./openapi/schemas.js";
@@ -25,6 +26,7 @@ export const openApiDocument = {
     { name: "Users" },
     { name: "Couples" },
     { name: "Finance" },
+    { name: "Recaps" },
     { name: "Recommendations" },
   ],
   components: {
@@ -43,6 +45,7 @@ export const openApiDocument = {
     ...usersPaths,
     ...couplesPaths,
     ...financePaths,
+    ...recapsPaths,
     ...recommendationsPaths,
   },
 } as const;

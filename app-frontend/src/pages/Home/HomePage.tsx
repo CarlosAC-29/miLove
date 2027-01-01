@@ -1,4 +1,5 @@
 import { Moon, Sun } from "lucide-react";
+import { useAuthStore } from "@/stores/auth.store";
 import { usePreferencesStore } from "@/shared/store/preferences.store";
 import { MODULES } from "@/shared/constants/modules";
 import { Screen } from "@/shared/ui/Screen";
@@ -11,6 +12,9 @@ export function HomePage() {
   const coupleName = usePreferencesStore((s) => s.coupleName);
   const theme = usePreferencesStore((s) => s.theme);
   const setTheme = usePreferencesStore((s) => s.setTheme);
+  const isDemo = useAuthStore((s) => s.session?.isDemo === true);
+  // Los recaps son videos personales: no se muestran en la demo, abierta a cualquiera.
+  const modules = isDemo ? MODULES.filter((module) => module.id !== "recaps") : MODULES;
 
   return (
     <Screen
@@ -32,7 +36,7 @@ export function HomePage() {
       <div className="mt-8">
         <SectionTitle>Módulos</SectionTitle>
         <div className="grid grid-cols-2 gap-3">
-          {MODULES.map((module, index) => (
+          {modules.map((module, index) => (
             <ModuleCard key={module.id} module={module} index={index} />
           ))}
         </div>

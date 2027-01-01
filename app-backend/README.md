@@ -91,7 +91,18 @@ Migración inicial incluida:
 - `0002_supabase_auth.up.sql`
 - `0002_supabase_auth.down.sql`
 
+## Recaps (videos de cada año)
+
+Los videos viven en el bucket privado `recaps` de Supabase Storage y nunca en el repositorio, que es
+público. Para agregar un año:
+
+1. Guarda `<año>.mp4` y la portada `<año>.webp` en una carpeta y corre `npm run recaps:upload -- <carpeta>`.
+2. Si el año no está en `RECAP_YEARS` (`src/modules/recaps/recaps.service.ts`), agrégalo y despliega.
+
 ## Endpoints (prefijo `/api`)
+
+### Recaps
+- `GET /recaps` (enlaces temporales, requiere sesión)
 
 ### Auth
 - `POST /auth/register`

@@ -6,6 +6,7 @@ import { giftsRoutes } from "../modules/gifts/gifts.routes.js";
 import { goalsRoutes } from "../modules/goals/goals.routes.js";
 import { moviesRoutes } from "../modules/movies/movies.routes.js";
 import { plansRoutes } from "../modules/plans/plans.routes.js";
+import { recapsRoutes } from "../modules/recaps/recaps.routes.js";
 import { recommendationsRoutes } from "../modules/recommendations/recommendations.routes.js";
 import { restaurantsRoutes } from "../modules/restaurants/restaurants.routes.js";
 import { usersRoutes } from "../modules/users/users.routes.js";
@@ -28,6 +29,7 @@ router.use("/movies", moviesRoutes);
 router.use("/plans", plansRoutes);
 router.use("/restaurants", restaurantsRoutes);
 router.use("/wishlist", wishlistRoutes);
+router.use("/recaps", recapsRoutes);
 router.use("/recommendations", recommendationsRoutes);
 router.use("/dates", datesRoutes);
 

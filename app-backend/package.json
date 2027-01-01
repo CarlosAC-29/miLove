@@ -10,7 +10,8 @@
     "start": "node dist/app/server.js",
     "db:init": "tsx src/database/run-migrations.ts up",
     "db:migrate": "tsx src/database/run-migrations.ts up",
-    "db:migrate:down": "tsx src/database/run-migrations.ts down"
+    "db:migrate:down": "tsx src/database/run-migrations.ts down",
+    "recaps:upload": "tsx src/modules/recaps/upload-recaps.ts"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

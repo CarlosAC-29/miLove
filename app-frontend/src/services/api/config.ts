@@ -43,6 +43,7 @@ export const API_ROUTES = {
   movies: { list: "/movies", byId: (id: string) => `/movies/${id}` },
   restaurants: { list: "/restaurants", byId: (id: string) => `/restaurants/${id}` },
   wishlist: { list: "/wishlist", byId: (id: string) => `/wishlist/${id}` },
+  recaps: { list: "/recaps" },
   recommendations: {
     ai: "/recommendations/ai",
     context: "/recommendations/context",

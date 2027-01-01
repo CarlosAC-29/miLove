@@ -19,6 +19,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as MoviesRouteImport } from './routes/movies'
 import { Route as PlansRouteImport } from './routes/plans'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as RecapsRouteImport } from './routes/recaps'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as RestaurantsRouteImport } from './routes/restaurants'
 import { Route as WishlistRouteImport } from './routes/wishlist'
@@ -73,6 +74,11 @@ const ProfileRoute = ProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RecapsRoute = RecapsRouteImport.update({
+  id: '/recaps',
+  path: '/recaps',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
   path: '/register',
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/movies': typeof MoviesRoute
   '/plans': typeof PlansRoute
   '/profile': typeof ProfileRoute
+  '/recaps': typeof RecapsRoute
   '/register': typeof RegisterRoute
   '/restaurants': typeof RestaurantsRoute
   '/wishlist': typeof WishlistRoute
@@ -115,6 +122,7 @@ export interface FileRoutesByTo {
   '/movies': typeof MoviesRoute
   '/plans': typeof PlansRoute
   '/profile': typeof ProfileRoute
+  '/recaps': typeof RecapsRoute
   '/register': typeof RegisterRoute
   '/restaurants': typeof RestaurantsRoute
   '/wishlist': typeof WishlistRoute
@@ -131,6 +139,7 @@ export interface FileRoutesById {
   '/movies': typeof MoviesRoute
   '/plans': typeof PlansRoute
   '/profile': typeof ProfileRoute
+  '/recaps': typeof RecapsRoute
   '/register': typeof RegisterRoute
   '/restaurants': typeof RestaurantsRoute
   '/wishlist': typeof WishlistRoute
@@ -148,6 +157,7 @@ export interface FileRouteTypes {
     | '/movies'
     | '/plans'
     | '/profile'
+    | '/recaps'
     | '/register'
     | '/restaurants'
     | '/wishlist'
@@ -163,6 +173,7 @@ export interface FileRouteTypes {
     | '/movies'
     | '/plans'
     | '/profile'
+    | '/recaps'
     | '/register'
     | '/restaurants'
     | '/wishlist'
@@ -178,6 +189,7 @@ export interface FileRouteTypes {
     | '/movies'
     | '/plans'
     | '/profile'
+    | '/recaps'
     | '/register'
     | '/restaurants'
     | '/wishlist'
@@ -194,6 +206,7 @@ export interface RootRouteChildren {
   MoviesRoute: typeof MoviesRoute
   PlansRoute: typeof PlansRoute
   ProfileRoute: typeof ProfileRoute
+  RecapsRoute: typeof RecapsRoute
   RegisterRoute: typeof RegisterRoute
   RestaurantsRoute: typeof RestaurantsRoute
   WishlistRoute: typeof WishlistRoute
@@ -271,6 +284,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/recaps': {
+      id: '/recaps'
+      path: '/recaps'
+      fullPath: '/recaps'
+      preLoaderRoute: typeof RecapsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/register': {
       id: '/register'
       path: '/register'
@@ -306,6 +326,7 @@ const rootRouteChildren: RootRouteChildren = {
   MoviesRoute: MoviesRoute,
   PlansRoute: PlansRoute,
   ProfileRoute: ProfileRoute,
+  RecapsRoute: RecapsRoute,
   RegisterRoute: RegisterRoute,
   RestaurantsRoute: RestaurantsRoute,
   WishlistRoute: WishlistRoute,

@@ -5,6 +5,7 @@ import {
   Gift,
   Heart,
   ListChecks,
+  SquarePlay,
   Target,
   UtensilsCrossed,
   Wallet
@@ -23,7 +24,8 @@ export interface ModuleDefinition {
     | "/restaurants"
     | "/plans"
     | "/wishlist"
-    | "/goals";
+    | "/goals"
+    | "/recaps";
   readonly accent: "primary" | "accent" | "success" | "chart-4" | "chart-5";
 }
 
@@ -92,5 +94,13 @@ export const MODULES: readonly ModuleDefinition[] = [
     icon: Target,
     to: "/goals",
     accent: "success"
+  },
+  {
+    id: "recaps",
+    title: "Recaps",
+    description: "Nuestros mejores momentos de cada año",
+    icon: SquarePlay,
+    to: "/recaps",
+    accent: "chart-4"
   }
 ] as const;
